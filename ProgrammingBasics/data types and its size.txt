@@ -1,0 +1,15 @@
+Data types and its size
+
+int - 2 or 4 bytes (stores whole numbers without decimal)
+
+char - 1byte (stores a single character/letter/numberor ASCII values)
+
+boolean - 1byte (stores true or false values)
+
+float - 4bytes (stores  fractional numbers,containing one or more decimals.sufficient for storing 6-7 decimal digits)
+
+double - 8bytes (stores fractional numbers,containing one or more decimals. Sufficient for storing 15 decimal digits)
+
+wchar_t - 2bytes 
+
+void - empty 

@@ -1,0 +1,773 @@
+
+#include<iostream> //header file
+using namespace std;
+void sum(){     //defining the function  sum without return value
+    int a=10;   //initializing the value
+    int b=20;
+    int c;     //declaring the variable
+    c=a+b;     //operation 
+    cout<<"the sum of the number is:"<<c<<endl;  //display the output
+}
+void sub(){  
+    int a=56;
+    int b=55;
+    int c;
+    c=a-b;
+    cout<<"the difference of the number is:"<<c<<endl;
+}
+int mul(){       //function has formed using int so we should return something
+    int a=4;
+    int b=2;
+    int c;
+    c=a*b;
+    return c;   //as int used we should return 
+}
+int div(){     
+    int a=9;
+    int b=3;
+    int c;
+    c=a/b;
+    return c;
+}
+int main(){
+    int m;     //declaring a variable to store the mul value
+    sum();    //calling the function 
+    sub();
+    m = mul();  //the value is stored in the variable
+    cout<<"the multiply of the number is:"<< m<<endl; //here i am calling the variable because the value has stored in it 
+    cout<<"the division of the number is:"<<div()<<endl; //here i am calling the function because the return value has stored in the function
+    return 0;
+}
+
+
+2 CLASS AND OBJECT 
+
+
+#include<iostream>
+using namespace std;
+class harsha{
+    public:
+    int a,b,c;
+
+void input(){
+    cout<<"enter the value of a :";
+    cin>>a;
+    cout<<"enter the value of b :";
+    cin>>b;
+}
+void add(){
+    c=a+b;
+    cout<<"addition of two number is :"<<c<<endl;
+}
+void sub(){
+    c=a-b;
+    cout<<"subtraction of two number is :"<<c<<endl;
+}
+int mul(){
+    c=a*b;
+    return c;
+}
+int div(){
+    c=a/b;
+    return c;
+}
+};
+int main()
+{
+    harsha obj;
+    obj.input();
+    obj.add();
+    obj.sub();
+    obj.mul();
+    obj.div();
+    cout<<"the multiply of two number is :"<<obj.mul()<<endl;
+    cout<<"the division of two number is :"<<obj.div()<<endl;
+    return 0;
+}
+
+OUTPUT 
+
+enter the value of a :20
+enter the value of b :10
+addition of two number is :30
+subtraction of two number is :10
+the multiply of two number is :200
+the division of two number is :2
+
+ARRAY 
+
+#include<iostream>
+using namespace std;
+int main()
+{
+    int har[]={1,2,3,4,5,6};
+    int a=0;
+    int i;
+    for(i=0;i<5;i++){
+        cout<<"operation = "<<a<<" "<<"+"<<har[i]<<endl;
+         a=a+har[i];
+         cout<<"the value of the number  "<<i<<" is "<<har[i]<<endl;
+         }
+   cout<<"the addition of the number is :"<<a<<endl;
+   return 0;
+}
+
+
+OUTPUT
+
+operation = 0 +1
+the value of the number  0 is 1
+operation = 1 +2
+the value of the number  1 is 2
+operation = 3 +3
+the value of the number  2 is 3
+operation = 6 +4
+the value of the number  3 is 4
+operation = 10 +5
+the value of the number  4 is 5
+the addition of the number is :15
+
+
+4 positive integer in an array 
+
+#include <iostream>
+using namespace std;
+int main()
+{
+  int arr[50]; //array declration with 50 elements
+  int n, pos_sum=0, i;
+   cout<<"Enter no. of values in array [Size] : ";
+   cin >> n;
+   cout<<"Enter " << n << "  values \n";
+   for (i=0; i<n; ++i) // Input array elements
+   {
+       cin >> arr[i];
+   }
+   // Processing array elements
+   for (i=0; i<n; i++)
+   {
+      if (arr[i]> 0)
+       {
+        pos_sum = pos_sum + arr[i];    
+       }
+   }
+   cout << "The array elements :: \n";
+   for (i=0; i<n; ++i) // Display array elements
+   {
+       cout<< arr[i] << "\n";
+   }   
+   cout << "Sum of even numbers in array = " << pos_sum;
+    return 0;
+}
+
+output
+
+Enter no. of values in array [Size] : 4
+Enter 4  values 
+2
+3
+-3-2
+The array elements :: 
+2
+3
+-3
+-2
+Sum of even numbers in array = 5
+
+5 DIVISIBLE by 3 AND 6 
+
+#include <iostream>
+using namespace std;
+int main()
+{
+  int arr[50]; //array declration with 50 elements
+  int n,i,sum=0,avg,m=0;
+   cout<<"Enter no. of values in array [Size] : ";
+   cin >> n;
+   cout<<"Enter " << n << "  values \n";
+   for (i=0; i<n; ++i) // Input array elements
+   {
+       cin >> arr[i];
+   }
+    cout << "The array elements "<<endl;
+   for (i=0; i<n; ++i) // Display array elements
+   {
+       cout<<arr[i] << "\n";
+   }  
+   // Processing array elements
+   for (i=0; i<n; i++)
+   {
+      if (arr[i]%3==0 && arr[i]%6==0)
+       {
+         sum=sum+arr[i];
+         m++;
+          cout<<"the number divisible by 3 and 6 are "<<arr[i]<<endl;
+       }
+     }
+   avg=(float)sum/m;
+   cout<<"count of the value divisible by 3 and 6 "<<m<<endl;
+  cout<<"sum of the number is "<<sum<<endl;
+  cout<<"the average are "<<avg<<endl;
+    return 0;
+}
+
+OUTPUT
+
+Enter no. of values in array [Size] : 5
+Enter 5  values 
+3
+12
+5
+7
+30
+The array elements 
+3
+12
+5
+7
+30
+the number divisible by 3 and 6 are 12
+the number divisible by 3 and 6 are 30
+count of the value divisible by 3 and 6 2
+sum of the number is 42
+the average are 21
+
+6 STRING 
+
+#include <iostream>
+using namespace std;
+int main() {
+    int i,n;
+   string name[50];
+   string department[50];
+   cout<<"enter the no.of students :"<<endl;
+   cin>>n;
+   for(i=0;i<n;i++)
+   {
+       cout<<"name ";
+       cin>>name[i];
+       cout<<"department ";
+       cin>>department[i];
+   }
+   cout<<"name    department"<<endl;
+   for(int i=0;i<n;i++)
+   {
+       cout<<name[i]<<"        "<<department[i]<<endl;
+   }
+
+    return 0;
+}
+
+
+OUTPUT
+
+enter the no.of students :
+3
+name harsha
+department cse
+name 
+viya
+
+department mcom
+name aditya
+department ece
+name    department
+harsha        cse
+viya        mcom
+aditya        ece
+
+7 FINDING THE LARGEST NUMBER 
+
+#include <iostream>
+using namespace std;
+int main() {
+    int arr[50];
+   int i,n,large;
+   cout<<"enter the no.of values :"<<endl;
+   cin>>n;
+   cout<<"enter"<<n<<"values";
+   for(i=0;i<n;i++)
+   {
+       cin>>arr[i];
+   }
+   cout<<"the array number are "<<endl;
+   for(i=0;i<n;i++)
+   {
+       cout<<arr[i]<<endl;
+   }
+   for(i=0;i<n;i++)
+   {
+       if(arr[i]>large)
+       {
+           large=arr[i];
+       }
+   }
+   cout<<"the largest number is :"<<large<<endl;
+
+    return 0;
+}
+
+OUTPUT
+
+enter the no.of values :
+5
+enter5values1
+2
+3
+4
+5
+the array number are 
+1
+2
+3
+4
+5
+the largest number is :5
+
+
+8 LARGE AND SMALL USING SWITCH CASE 
+
+#include <iostream>
+using namespace std;
+int main()
+{
+  int arr[50]; //array declration with 50 elements
+  int n, i ,large,small;
+  char oper;
+  
+   cout<<"Enter no. of values in array [Size] : ";
+   cin >> n;
+   cout<<"Enter " << n << "  values \n";
+   for (i=0; i<n; ++i) // Input array elements
+   {
+       cin >> arr[i];
+   }
+   
+   while(true)
+ {
+ cout << "Enter the operator:";
+ cin >>oper;
+  if(oper!='l' && oper!='L' && oper!='s' && oper!='S')
+ {
+     cout <<"INVALID INPUT"<< endl;
+     continue;
+ }
+ else 
+  cout <<"ENTERED VALID INPUT"<< endl;
+  break;
+ } 
+   // Processing array elements
+   switch(oper)
+   {
+   case'l':
+   case'L':
+   large = arr[0];
+   for(i=1; i<=n-1; i++)
+   {
+       if (arr[i] > large)
+       {
+		large= arr[i];
+       }
+      
+   }
+   cout << "LARGEST NUMBER IN THE ARRAY = " <<large <<endl;
+    break;
+   case's':
+   case'S':
+   small = arr[0];
+   for(i=1; i<=n-1; i++)
+   {
+       if (arr[i] < small)
+       {
+		small= arr[i];
+		
+       }
+   }
+   cout << "SMALLEST NUMBER IN THE ARRAY = " <<small <<endl;
+    break;
+  }
+    return 0;
+}
+
+OUTPUT 
+
+Enter no. of values in array [Size] : 3
+Enter 3  values 
+56
+59
+7
+Enter the operator:s
+ENTERED VALID INPUT
+SMALLEST NUMBER IN THE ARRAY = 7
+
+9 ASCENDING AND DESCENDING ORDER 
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int n, temp;
+ char choice;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Invalid array size!" << endl;
+        return 0;
+    }
+    int arr[n];
+    cout << "Enter the array elements:" << endl;
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Element " << i + 1 << ": ";
+        cin >> arr[i];
+    }
+
+    cout << "Enter your choice (A/a for ascending, S/s for descending): ";
+    cin >> choice;
+
+    if (choice == 'A' || choice == 'a')
+    {
+        // Sort in ascending order
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = i + 1; j < n; j++)
+            {
+                if (arr[i] > arr[j])
+                {
+                    temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+        cout << "Array in ascending order: ";
+        for (int i = 0; i < n; i++)
+        {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+    else if (choice == 'S' || choice == 's')
+    {
+        // Sort in descending order
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = i + 1; j < n; j++)
+            {
+                if (arr[i] < arr[j])
+                {
+                    temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+        cout << "Array in descending order: ";
+        for (int i = 0; i < n; i++)
+        {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+    else
+    {
+        cout << "Invalid choice!" << endl;
+    }
+
+    return 0;
+}
+
+OUTPUT
+
+Enter the number of elements: 4
+Enter the array elements:
+Element 1: 3
+Element 2: 65
+Element 3: 4
+Element 4: 56
+Enter your choice (A/a for ascending, S/s for descending): s
+Array in descending order: 65 56 4 3 
+
+10 ALPHABETICAL ORDER
+
+#include <iostream>
+#include<string>
+using namespace std;
+int main()
+{
+    
+    int n,i,j;
+    string temp;
+    string names[40];
+cout<<"enter the number of name :"<<endl;
+    cin>>n;
+    cout<<"the names"<<endl;
+    for(i=0;i<n;i++)
+    {
+       cin>>names[i];
+    }
+    for (i=0; i< n-1; i++)
+{
+   for (j = i+1; j<n; j++)
+   {
+       if (names[i] > names[j])
+       {
+         temp = names[i];
+	names[i] = names[j] ;
+	names[j] = temp;   
+        }
+   }
+}
+cout<<"names in the alphabetical order :"<<endl;
+for( i=0;i<n;i++)
+{
+    cout<<i+1<<" "<<names[i]<<endl;
+}
+return 0;
+} 
+
+OUTPUT
+
+enter the number of name :
+3
+the names
+harsha
+oviya
+adhi
+names in the alphabetical order :
+1 adhi
+2 harsha
+3 oviya
+
+11 VOWELS 
+
+#include <iostream>
+#include<cstring>
+using namespace std;
+int main()
+{
+    
+    int i,n,l,vc=0;
+    char values[20];
+    
+    cout<<"enter the  string :"<<endl;
+    cin>>values;
+     n=strlen(values);
+   
+    for(i=0;i<n;i++)
+    {
+        if(values[i] == 'a' || values[i] == 'e' || values[i] =='i' || values[i] == 'o' || values[i] == 'u')
+        {
+            vc++;
+        }
+    }
+    cout<<"the vowels in the string :"<<vc<<endl;
+return 0;
+}
+
+OUTPUT 
+
+enter the  string :
+aeiou
+the vowels in the string :5
+
+12 CUBE 
+#include <iostream>
+using namespace std;
+#include <cmath>
+float b,r;
+double v,h;
+int a,l;
+float volume( double h, float r)
+{
+    return v = 1.0/3.0 * 3.14 * pow(r,2) * h;
+}
+int volume( int a )
+{
+    return v = (a*a*a);
+    
+}
+int volume( int l, float b, float h)
+{ 
+  return  v = l * b * h;
+    
+}
+int volume( float r)
+{
+ return v = 4/3 * 3.14 * (r*r*r);
+}
+int main() 
+{
+ float a = 8;
+ float b = 5.6;
+ double h = 5.9;
+ float r= 8.2;
+ int l = 4; 
+cout << "Volume of cone  : " <<  volume(h, r)<< endl;
+cout << "Volume cube : " << volume(a) << endl;
+cout << "Volume of cuboid : " << volume(l ,b, h) << endl;
+cout << "Volume of the sphere :" << volume(r) << endl;
+    return 0;
+
+}
+
+OUTPUT
+
+Volume of cone  : 415.229
+Volume cube : 1607
+Volume of cuboid : 132
+Volume of the sphere :1731
+
+13 CLASS AND OBJECT 
+
+#include <iostream>
+using namespace std;
+#include <cmath>
+class harsha
+{
+    public:
+float b,r;
+double v,h;
+int a,l;
+float volume( double h, float r)
+{
+   return v = 1.0/3.0 * 3.14 * pow(r ,2) * h;
+}
+float volume()
+{
+    return v = pow(a ,3);
+    
+}
+float volume( int l, float b, float h)
+{ 
+  return  v = l * b * h;
+    
+}
+float volume( float r)
+{
+ return v = 4.0/3.0 * 3.14 * pow(r ,3);
+}
+};
+int main() 
+{
+    harsha v;
+ v.a=8;
+cout << "Volume of cone  : " <<  v.volume(4.3,5.6f)<< endl;
+cout << "Volume cube : " << v.volume() << endl;
+cout << "Volume of cuboid : " << v.volume(7,4.9f,6.3f) << endl;
+cout << "Volume of the sphere :" << v.volume(5.7f) << endl;
+    return 0;
+}
+
+OUTPUT
+
+Volume of cone  : 141.141
+Volume cube : 512
+Volume of cuboid : 216.09
+Volume of the sphere :775.341
+
+
+14 basic pay using class and object 
+
+#include <iostream>
+using namespace std;
+class emp
+{
+    private:
+    int empcode;
+    char empname[50];
+    char department[30];
+    float basicpay, da, hra, pf, tax, grosspay, deduction, netpay;
+    
+    public:
+    void getdata()
+    {
+cout << "Enter Employee Code: ";
+cin >> empcode;
+cout << "Enter Employee Name:";
+cin >> empname;
+cout << "Enter Department:";
+cin >> department;
+cout << "Enter Basic Pay:";
+cin >> basicpay;
+}
+
+void calculate()
+{
+if(basicpay>20000)
+{
+    da=(basicpay*(58.5/100.0));
+    hra=(basicpay*(15/100.0));
+    pf=(basicpay*(20/100.0));
+    tax=(basicpay*(17/100.0));
+    
+}
+else if(basicpay>15000)	
+{
+    da=(basicpay*(46/100.0));
+    hra=(basicpay*(12/100.0));
+    pf=(basicpay*(15/100.0));
+    tax=(basicpay*(12/100.0));
+    
+}
+else
+{
+    da=(basicpay*(42.5/100.0));
+    hra=1500;
+    pf=(basicpay*(10/100.0));
+    tax=0;
+    
+}
+grosspay=basicpay+da+hra;
+deduction=pf+tax;
+netpay=grosspay-deduction;
+
+
+}
+
+void displaydata()
+{
+
+    cout << "Employee Code     : "<<empcode << endl;
+    cout << "Employee Name     : " << empname << endl;
+    cout << "Department        : " << department << endl;
+    cout << "Basic Pay         : Rs. " << basicpay << endl;
+    cout << "DA : Rs. " << da << endl;
+    cout << "HRA: Rs. " << hra << endl;
+    cout << "PF : Rs. " << pf << endl;
+    cout << "Tax: Rs. " << tax << endl;
+    cout << "Gross Pay         : Rs. " << grosspay << endl;
+    cout << "Total Deductions  : Rs. " << deduction << endl;
+    cout << "Net Pay           : Rs. " << netpay << endl;
+}
+};
+int main()
+{
+    emp data;
+    
+    data.getdata();
+    data.calculate();
+    data.displaydata();
+    return 0;
+}
+
+OUTPUT
+
+Enter Employee Code: 56
+Enter Employee Name:vijay
+Enter Department:viscom
+Enter Basic Pay:30000
+Employee Code     : 56
+Employee Name     : vijay
+Department        : viscom
+Basic Pay         : Rs. 30000
+DA : Rs. 17550
+HRA: Rs. 4500
+PF : Rs. 6000
+Tax: Rs. 5100
+Gross Pay         : Rs. 52050
+Total Deductions  : Rs. 11100
+Net Pay           : Rs. 40950
+

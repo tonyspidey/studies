@@ -1,0 +1,742 @@
+1  STUDENT 
+
+#include <iostream>
+using namespace std;
+class Student
+{
+    private :
+    string name;
+    string roll_no;
+    float mark1,mark2,mark3,mark4,mark5;
+    float total;
+    float average;
+    string result;
+    char grade;
+    
+    public:
+    void data()
+    {
+        cout<<"enter the name of student :";
+        cin>>name;
+        cout<<"enter the roll_number :";
+        cin>>roll_no;
+        cout<<"enter the mark of 5 students :";
+        cin>>mark1>>mark2>>mark3>>mark4>>mark5;
+    }
+    void calculate(){
+        total =mark1+mark2+mark3+mark4+mark5;
+        average=total/5;
+        
+          if (mark1 >= 35 && mark2 >= 35 && mark3 >= 35 && mark4 >= 35 && mark5 >= 35){
+              result ="PASS";
+          }else{
+              result ="FAIL";
+          }
+            if (result == "FAIL") {
+            grade = 'F';
+        } else if (average >= 75) {
+            grade = 'A';
+        } else if (average >= 60) {
+            grade = 'B';
+        } else if (average >= 50) {
+            grade = 'C';
+        } else if (average >= 35) {
+            grade = 'D';
+        } else {
+            grade = 'F';
+        }
+          }
+          
+          void display(){
+              cout<<"name :"<<name<<endl;
+              cout << "Roll number: " << roll_no << endl;
+        cout <<"Subject 1 : " << mark1 << endl;
+       cout <<"Subject 2 : " << mark2<< endl;
+       cout <<"Subject 3 : " << mark3 << endl;
+       cout <<"Subject 4 : " << mark4<< endl;
+       cout <<"Subject 5 : " << mark5 << endl;
+        cout << "total: " << total << endl;
+        cout << "average : " << average << endl;
+        cout << "result : " << result << endl;
+        cout << "grade " << grade << endl;
+          }
+    
+};
+
+int main() {
+    Student obj1, obj2;
+ 
+    cout << "Enter details for Student 1:";
+    obj1.data();
+    obj1.calculate();
+    obj1.display();
+ 
+    cout << "\nEnter details for Student 2:";
+    obj2.data();
+    obj2.calculate();
+    obj2.display();
+ 
+    return 0;
+}
+
+OUTPUT
+
+Enter details for Student 1:enter the name of student :arisu
+enter the roll_number :056
+enter the mark of 5 students :98
+65
+87
+59
+88
+name :arisu
+Roll number: 056
+Subject 1 : 98
+Subject 2 : 65
+Subject 3 : 87
+Subject 4 : 59
+Subject 5 : 88
+total: 397
+average : 79.4
+result : PASS
+grade A
+
+Enter details for Student 2:enter the name of student :usagi
+enter the roll_number :059
+enter the mark of 5 students :78
+89
+68
+99
+89
+name :usagi
+Roll number: 059
+Subject 1 : 78
+Subject 2 : 89
+Subject 3 : 68
+Subject 4 : 99
+Subject 5 : 89
+total: 423
+average : 84.6
+result : PASS
+grade A
+
+
+2 CONSTRUCTOR 
+
+#include <iostream>
+using namespace std;
+
+class Student {
+private:
+    string name;
+    string roll_no;
+    float mark1, mark2, mark3, mark4, mark5;
+    float total;
+    float average;
+    string result;
+    char grade;
+
+public:
+     Student(){
+        cout << "\nEnter the student name: ";
+        cin >> name;
+        cout << "Enter the roll number: ";
+        cin >> roll_no;
+        cout << "Enter marks in 5 subjects: ";
+        cin >> mark1 >> mark2 >> mark3 >> mark4 >> mark5;
+        total=0;
+        average=0;
+        result="";
+        grade='F';
+    }
+
+
+    void calculate() {
+        total = mark1 + mark2 + mark3 + mark4 + mark5;
+        average = total / 5;
+
+    
+        if (mark1 >= 35 && mark2 >= 35 && mark3 >= 35 && mark4 >= 35 && mark5 >= 35) {
+            result = "PASS";
+        } else {
+            result = "FAIL";
+        }
+
+        
+        if (result == "FAIL") {
+            grade = 'F';
+        } else if (average >= 75) {
+            grade = 'A';
+        } else if (average >= 60) {
+            grade = 'B';
+        } else if (average >= 50) {
+            grade = 'C';
+        } else if (average >= 35) {
+            grade = 'D';
+        } else {
+            grade = 'F';
+        }
+    }
+
+    
+    void display() {
+       
+        cout << "NAME: " << name << endl;
+        cout << "ROLL NUMBER: " << roll_no << endl;
+        cout << "subject 1: " << mark1 << endl;
+        cout << "subject 2: " << mark2 << endl;
+        cout << "subject 3: " << mark3 << endl;
+        cout << "subject 4: " << mark4 << endl;
+        cout << "subject 5: " << mark5 << endl;
+        cout << "total: " << total << endl;
+        cout << "average: " << average << endl;
+        cout << "result: " << result << endl;
+        cout << "grade: " << grade << endl;
+    }
+    ~Student(){
+        cout <<"destructor called for student: " << name << endl;
+    }
+};
+
+int main() {
+
+    cout << "Enter details for Student 1:";
+    Student obj1;
+    obj1.calculate();
+    obj1.display();
+
+    cout << "\nEnter details for Student 2:";
+     Student obj2;
+    obj2.calculate();
+    obj2.display();
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter details for Student 1:
+Enter the student name: harsha
+Enter the roll number: 056
+Enter marks in 5 subjects: 56
+98
+72
+49
+65
+NAME: harsha
+ROLL NUMBER: 056
+subject 1: 56
+subject 2: 98
+subject 3: 72
+subject 4: 49
+subject 5: 65
+total: 340
+average: 68
+result: PASS
+grade: B
+
+Enter details for Student 2:
+Enter the student name: adhi
+Enter the roll number: 052
+Enter marks in 5 subjects: 98
+77
+88
+69
+63
+NAME: adhi
+ROLL NUMBER: 052
+subject 1: 98
+subject 2: 77
+subject 3: 88
+subject 4: 69
+subject 5: 63
+total: 395
+average: 79
+result: PASS
+grade: A
+destructor called for student: adhi
+destructor called for student: harsha
+
+
+=== Code Execution Successful ===
+
+3 INHERITANCE 
+
+#include <iostream>
+using namespace std;
+#include <cstring>
+
+class Identity{
+    protected:
+    string personId;
+    string personName;
+    
+    void get_identity() {
+        cout << "Enter Person ID: ";
+        cin >> personId;
+        cout << "Enter Person Name: ";
+        cin >> personName;
+    }
+
+    void show_identity() {
+        cout << "Person ID     : " << personId << endl;
+        cout << "Person Name   : " << personName << endl;
+    }
+};
+ class Student : public Identity{
+     private:
+    float m1,m2,m3;
+    float total,average;
+    string result;
+    char grade;
+  
+    public:
+    void details(){
+         get_identity();
+        cout <<"subject 1: ";
+        cin >>m1;
+        cout <<"subject 2: ";
+        cin >>m2;
+        cout <<"subject 3: ";
+        cin >>m3;
+    }
+    
+    void calculate(){
+          total = m1 + m2 + m3;
+        average = total / 3.0;
+
+    
+        if (m1 >= 50 && m2 >= 50 && m3 >= 50 ) {
+            result = "PASS";
+        } else {
+            result = "FAIL";
+        }
+        
+        if(result=="FAIL"){
+          grade='F';
+    } else if (average >= 75) {
+            grade = 'A';
+        } else if (average >= 60) {
+            grade = 'B';
+        } else if (average >= 50) {
+            grade = 'C';
+        } else if (average >= 35) {
+            grade = 'D';
+        } else {
+            grade = 'F';
+        }
+    }
+
+    
+    void display() {
+       
+        show_identity();
+        cout << "subject 1: " << m1 << endl;
+        cout << "subject 2: " << m2 << endl;
+        cout << "subject 3: " << m3 << endl;
+        cout << "total: " << total << endl;
+        cout << "average: " << average << endl;
+        cout << "result: " << result << endl;
+        cout << "grade : " << grade << endl;
+    }
+    };
+ 
+ 
+     
+ 
+int main() {
+  Student obj;
+    obj.details();
+    obj.calculate();
+    obj.display();
+
+    return 0;
+}
+
+OUTPUT
+
+Enter Person ID: 056
+Enter Person Name: harsha
+subject 1: 60
+subject 2: 70
+subject 3: 80
+Person ID     : 056
+Person Name   : harsha
+subject 1: 60
+subject 2: 70
+subject 3: 80
+total: 210
+average: 70
+result: PASS
+grade : B
+
+4 INHERITANCE WITH DESTRUCTOR 
+
+#include <iostream>
+using namespace std;
+
+class Identity {
+protected:
+    string personId;
+    string personName;
+
+public:
+    
+    Identity() {
+        cout << "Enter Person ID: ";
+        cin >> personId;
+        cout << "Enter Person Name: ";
+        cin >> personName;
+    }
+
+    void show_identity() {
+        cout << "Person ID     : " << personId << endl;
+        cout << "Person Name   : " << personName << endl;
+    }
+
+    
+    ~Identity() {
+        cout << " Destructor Called"<<endl;
+    }
+};
+
+class Student : public Identity {
+private:
+    float m1, m2, m3;
+    float total, average;
+    string result;
+    char grade;
+
+public:
+    
+    Student() : Identity() {
+        cout << "ENTER MARKS OF SUBJECT 1: ";
+        cin >> m1;
+        cout << "ENTER MARKS OF SUBJECT 2: ";
+        cin >> m2;
+        cout << "ENTER MARKS OF SUBJECT 3: ";
+        cin >> m3;
+
+        calculate(); 
+    }
+
+    void calculate() {
+        total = m1 + m2 + m3;
+        average = total / 3.0;
+
+        if (m1 >= 35 && m2 >= 35 && m3 >= 35) {
+            result = "PASS";
+        } else {
+            result = "FAIL";
+        }
+
+        if (result == "FAIL") {
+            grade = 'F';
+        } else if (average >= 75) {
+            grade = 'A';
+        } else if (average >= 60) {
+            grade = 'B';
+        } else if (average >= 50) {
+            grade = 'C';
+        } else if (average >= 35) {
+            grade = 'D';
+        } else {
+            grade = 'F';
+        }
+    }
+
+    void display() {
+        
+        show_identity();
+        cout << "subject 1: " << m1 << endl;
+        cout << "subject 2: " << m2 << endl;
+        cout << "subject 3: " << m3 << endl;
+        cout << "total: " << total << endl;
+        cout << "average: " << average << endl;
+        cout << "result: " << result << endl;
+        cout << "grade: " << grade << endl;
+    }
+
+    
+    ~Student() {
+        cout << "Student Destructor Called\n";
+    }
+};
+
+int main() {
+    Student obj;
+    obj.display();
+
+    return 0;
+}
+
+OUTPUT 
+
+Enter Person ID: 056
+Enter Person Name: harsha
+ENTER MARKS OF SUBJECT 1: 87
+ENTER MARKS OF SUBJECT 2: 68
+ENTER MARKS OF SUBJECT 3: 72
+Person ID     : 056
+Person Name   : harsha
+subject 1: 87
+subject 2: 68
+subject 3: 72
+total: 227
+average: 75.6667
+result: PASS
+grade: A
+Student Destructor Called
+ Destructor Called
+
+5 TAX 
+// Online C++ compiler to run C++ program online
+#include <iostream>
+#include<string>
+using namespace std;
+class employee{
+    private:
+    int id;
+    string name;
+    double salary;
+    
+    public:
+    void details(){
+    cout<<"enter the employee id :";
+    cin>>id;
+    cout<<"enter the employee name:";
+    cin>>name;
+    cout<<"enter the empoyee salary :";
+    cin>>salary;
+    }
+    
+    void display(){
+        cout<<"Welcome "<<name<<endl;
+    }
+    void display(int id, string name, double salary){
+        cout<<"employee id :"<<id<<endl;
+        cout<<"employee name:"<<name<<endl;
+        cout<<"employee salary:"<<salary<<endl;
+        
+        if(salary>500000){
+            cout<<"Taxable employee"<<endl;
+        }
+        else
+        {
+            cout<<"Not a taxable employee"<<endl;
+        }
+    }
+    void show(){
+       display();
+       display( id, name, salary);
+    }
+};
+int main() {
+  employee obj;
+  obj.details();
+  obj.show();
+
+    return 0;
+}
+
+OUTPUT
+
+enter the employee id :056
+enter the employee name:harsha
+enter the empoyee salary :20000
+Welcome harsha
+employee id :56
+employee name:harsha
+employee salary:20000
+Not a taxable employee
+
+
+=== Code Execution Successful ===
+
+
+
+
+6 
+
+#include <iostream>
+using namespace std;
+
+struct Product {
+    int productID;
+    string productName;
+    int quantity;
+    float pricePerUnit;
+    float totalAmount;
+    float discount;
+    float payableAmount;
+};
+
+void calculateDetails(Product &p) {
+    p.totalAmount = p.quantity * p.pricePerUnit;
+
+    if (p.totalAmount >= 5000)
+        p.discount = p.totalAmount * 0.20;
+    else if (p.totalAmount >= 3000)
+        p.discount = p.totalAmount * 0.15;
+    else if (p.totalAmount >= 1000)
+        p.discount = p.totalAmount * 0.10;
+    else
+        p.discount = 0;
+
+    p.payableAmount = p.totalAmount - p.discount;
+}
+
+int main() {
+    Product p;
+    cout << "Enter Product ID: ";
+    cin >> p.productID;
+   
+
+    cout << "Enter Product Name: ";
+    cin>>p.productName;
+
+    cout << "Enter Quantity: ";
+    cin >> p.quantity;
+
+    cout << "Enter Price per Unit: ";
+    cin >> p.pricePerUnit;
+    calculateDetails(p);
+    cout << fixed ; 
+
+    cout << "\nProduct ID: " << p.productID << endl;
+    cout << "Product Name: " << p.productName << endl;
+    cout << "Quantity: " << p.quantity << endl;
+    cout << "Price per Unit: " << p.pricePerUnit << endl;
+    cout << "Total Amount: " << p.totalAmount << endl;
+    cout << "Discount: " << p.discount << endl;
+    cout << "Payable Amount: " << p.payableAmount << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+
+Enter Product ID: 1001
+Enter Product Name: bluetoothspeaker
+Enter Quantity: 3
+Enter Price per Unit: 6000
+
+Product ID: 1001
+Product Name: bluetoothspeaker
+Quantity: 3
+Price per Unit: 6000.000000
+Total Amount: 18000.000000
+Discount: 3600.000000
+Payable Amount: 14400.000000
+
+
+=== Code Execution Successful ===
+
+7 ENUM 
+
+#include <iostream>
+using namespace std;
+enum Weekday {
+    Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday
+};
+
+int main() {
+    int dayNumber;
+    
+    cout << "Enter a number (0 to 6): ";
+    cin >> dayNumber;
+
+    
+    if (dayNumber < 0 || dayNumber > 6) {
+        cout << "Invalid input! Please enter a number between 0 and 6." << endl;
+        return 1;
+    }
+
+    cout << "The day is: ";
+    switch (dayNumber) {
+        case Sunday: 
+        cout << "Sunday"; 
+        break;
+        case Monday: 
+        cout << "Monday"; 
+        break;
+        case Tuesday: 
+        cout << "Tuesday"; 
+        break;
+        case Wednesday: 
+        cout << "Wednesday"; 
+        break;
+        case Thursday: 
+        cout << "Thursday"; 
+        break;
+        case Friday: 
+        cout << "Friday"; 
+        break;
+        case Saturday: 
+        cout << "Saturday"; 
+        break;
+    }
+    cout << endl;
+    if (dayNumber == Sunday || dayNumber == Saturday)
+        cout << "It is a Weekend." << endl;
+    else
+        cout << "It is a Weekday." << endl;
+
+    return 0;
+}
+
+OUTPUT
+Enter a number (0 to 6): 1
+The day is: Monday
+It is a Weekday.
+
+8 UNION 
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+union MyData {
+    int intValue;
+    float floatValue;
+    char charValue[10];
+};
+
+int main() {
+    MyData j;
+
+    
+    j.intValue = 100;
+    cout << "Assigning intValue = 100" << endl;
+    cout << "intValue: " << j.intValue << endl;
+
+    
+    j.floatValue = 10.5;
+    cout << "\nAssigning floatValue = 10.5" << endl;
+    cout << "floatValue: " << j.floatValue << endl;
+    cout << "intValue (after assigning floatValue): " << j.intValue << endl;
+
+    
+    strcpy(j.charValue, "hello");
+    cout << "\nAssigning charValue = \"hello\"" << endl;
+    cout << "charValue: " << j.charValue << endl;
+    cout << "floatValue (after assigning charValue): " << j.floatValue << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+
+Assigning intValue = 100
+intValue: 100
+
+Assigning floatValue = 10.5
+floatValue: 10.5
+intValue (after assigning floatValue): 1093140480
+
+Assigning charValue = "hello"
+charValue: hello
+floatValue (after assigning charValue): 1.14314e+27
+
+
+=== Code Execution Successful ===

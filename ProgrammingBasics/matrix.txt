@@ -1,0 +1,126 @@
+1  MATRIX MULTIPLY WITH N NUMBERS 
+
+#include<iostream>
+using namespace std;
+int main()
+{
+    int i,j,row,col,n;
+    int arr[5][5];
+    int arr2[5][5];
+    cout<<"enter the row:"<<endl;
+    cin>>row;
+    cout<<"enter the col:"<<endl;
+    cin>>col;
+    cout<<"enter the number to multiply:"<<endl;
+    cin>>n;
+    
+    for(int i=0;i<row;i++){
+        for(int j=0;j<col;j++){
+            cin>>arr[i][j];
+        }
+    }
+    cout<<"the matrix is :"<<" "<<endl;
+    for(int i=0;i<row;i++){
+        for(int j=0;j<col;j++){
+            cout<<arr[i][j]<<"   ";
+        }
+        cout<<endl;
+    }
+    for(int i=0;i<row;i++){
+        for(j=0;j<col;j++){
+            arr2[i][j]=n*arr[i][j];
+        }
+    }
+    cout<<"the result is:"<<" "<<endl;
+    for(int i=0;i<row;i++){
+        for(j=0;j<col;j++){
+            cout<<arr2[i][j]<<"   ";
+        }
+        cout<<endl; 
+    }
+    
+    
+    return 0;
+}
+
+OUTPUT:
+
+enter the row:
+2
+enter the col:
+2
+enter the number to multiply:
+6
+1
+2
+3
+4
+the matrix is : 
+1   2   
+3   4   
+the result is: 
+6   12   
+18   24   
+
+
+2 THE DIAGONAL ELEMENT OF THE MATRIX 
+
+#include <iostream>
+using namespace std;
+int main() {
+    int arr[5][5];
+    int i,j,row,col;
+    int sum=0;
+    cout<<"enter the no.of rows:"<<endl;
+    cin>>row;
+    cout<<"enter the no.of col:"<<endl;
+    cin>>col;
+    if(row==col)
+    {
+        for(i=0;i<row;i++){
+            for(j=0;j<col;j++){
+                cin>>arr[i][j];
+            }
+        }
+        cout<<"the array element is:"<<endl;
+        for(i=0;i<row;i++){
+            for(j=0;j<col;j++){
+                cout<<arr[i][j]<<"  ";
+            }
+            cout<<endl;
+        }
+        for(i=0;i<row;i++){
+            for(j=0;j<col;j++){
+                if(i==j){
+                    sum+=arr[i][j];
+                }
+            }
+        }
+        cout<<"the sum of the diagonal element is"<<sum<<endl;
+    }
+    else
+    cout<<"the sum of the diagonal elements cannot be determined";
+   
+    return 0;	
+}
+
+OUTPUT
+
+enter the no.of rows:
+3
+enter the no.of col:
+3
+1
+2
+3
+4
+5
+6
+7
+8
+9
+the array element is:
+1  2  3  
+4  5  6  
+7  8  9  
+the sum of the diagonal element is15

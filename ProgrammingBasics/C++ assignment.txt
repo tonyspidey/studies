@@ -1,0 +1,420 @@
+1 TAX     
+
+#include <iostream> 
+
+using namespace std; 
+
+int main() 
+
+{ 
+
+    int employeecode; 
+
+    char employeename[50]; 
+
+    char department[30]; 
+
+    float basicpay, da, hra, pf, tax, grosspay, deduction, netpay; 
+
+cout << "Enter Employee Code: "; 
+
+cin >> employeecode; 
+
+cout << "Enter Employee Name:"; 
+
+cin >> employeename; 
+
+cout << "Enter Department:"; 
+
+cin >> department; 
+
+cout << "Enter Basic Pay:"; 
+
+cin >> basicpay; 
+
+if(basicpay>20000) 
+
+{ 
+
+    da=(basicpay*(58.5/100.0)); 
+
+    hra=(basicpay*(15/100.0)); 
+
+    pf=(basicpay*(20/100.0)); 
+
+    tax=(basicpay*(17/100.0)); 
+
+     
+
+} 
+
+else if(basicpay>15000)	 
+
+{ 
+
+    da=(basicpay*(46/100.0)); 
+
+    hra=(basicpay*(12/100.0)); 
+
+    pf=(basicpay*(15/100.0)); 
+
+    tax=(basicpay*(12/100.0)); 
+
+     
+
+} 
+
+else 
+
+{ 
+
+    da=(basicpay*(42.5/100.0)); 
+
+    hra=1500; 
+
+    pf=(basicpay*(10/100.0)); 
+
+    tax=0; 
+
+     
+
+} 
+
+grosspay=basicpay+da+hra; 
+
+deduction=pf+tax; 
+
+netpay=grosspay-deduction; 
+
+  
+
+    cout << "Employee Code     : "<<employeecode<<endl; 
+
+       cout << "Employee Name     : " << employeename << endl; 
+
+    cout << "Department        : " << department << endl; 
+
+    cout << "Basic Pay         : Rs. " << basicpay << endl; 
+
+    cout << "DA : Rs. " << da << endl; 
+
+    cout << "HRA: Rs. " << hra << endl; 
+
+    cout << "PF : Rs. " << pf << endl; 
+
+    cout << "Tax: Rs. " << tax << endl; 
+
+    cout << "Gross Pay         : Rs. " << grosspay << endl; 
+
+    cout << "Total Deductions  : Rs. " << deduction << endl; 
+
+    cout << "Net Pay           : Rs. " << netpay << endl; 
+
+return 0; 
+
+} 
+
+OUTPUT :
+
+Enter Employee Code: 56
+Enter Employee Name:Harsha
+Enter Department:CSE
+Enter Basic Pay:10000
+Employee Code     : 56
+Employee Name     : Harsha
+Department        : CSE
+Basic Pay         : Rs. 10000
+DA : Rs. 4250
+HRA: Rs. 1500
+PF : Rs. 1000
+Tax: Rs. 0
+Gross Pay         : Rs. 15750
+Total Deductions  : Rs. 1000
+Net Pay           : Rs. 14750
+
+
+2 GENERATE ELECTRICITY BILL
+
+#include <iostream>
+using namespace std;
+int main() 
+{
+   int pr,cr;
+   char ctype;
+   float amount,unit;
+   cout<<"enter the previous reading:";
+   cin>>pr;
+   cout<<"enter the current reading:";
+   cin>>cr;
+   cout<<"enter the connection type:";
+   cin>>ctype;
+  
+   
+   unit = cr-pr;
+   if(ctype=='r'||ctype=='R')
+   {
+       if(unit<=100)
+       {
+           amount=0;
+       }
+       else if(unit<=200)
+       {
+           amount=(unit-100)*2.25;
+       }
+       else if(unit<=500)
+       {
+           amount=(100*2.25)+(unit-200)*4.5;
+       }
+       else
+       {
+           amount=(100*2.25)+(300*4.5)+(unit-500)*6;
+       }
+   }
+    else if (ctype =='C' || ctype == 'c') 
+    {
+        if (unit <= 100) 
+        {
+            amount = 0;
+        }
+        else if (unit <= 400) 
+        {
+            amount = (unit- 100) * 4.5;
+        }
+        else if (unit <= 700)
+        {
+            amount = (300 * 4.5) + (unit - 400) * 6;
+        } 
+        else if (unit <= 1000) 
+        {
+            amount = (300 * 4.5) + (300 * 6) + (unit- 700) * 9;
+        }
+
+        else 
+        {
+            amount = (300 * 4.5) + (300 * 6) + (300 * 9) + (unit - 1000) * 10;
+        }
+    }
+    
+     else 
+     {
+        cout << "Invalid connection type:"<<endl;
+    }
+
+    cout << "Electricity Bill" <<endl;;
+    cout << "Previous Reading   : " << pr<< endl;
+    cout << "Current Reading    : " << cr << endl;
+    cout << "Units Consumed     : " << unit << endl;
+    cout << "Connection Type    : " << ctype<< endl;
+    cout << "Total Amount (Rs.) : " << amount << endl;
+    
+    return 0;
+}
+
+OUTPUT:
+
+enter the previous reading:560
+enter the current reading:960
+enter the connection type:c
+Electricity Bill
+Previous Reading   : 560
+Current Reading    : 960
+Units Consumed     : 400
+Connection Type    : c
+Total Amount (Rs.) : 1350
+
+
+3 TRIANGLE 
+
+#include <iostream>
+using namespace std;
+#include <cmath>
+int main()
+{
+    int SideA , SideB , SideC;
+    
+    cout << "Enter SIDE A: ";
+    cin >> SideA;
+     cout << "Enter SIDE B: ";
+    cin >> SideB;
+    cout << "Enter SIDE C: ";
+    cin >> SideC;
+    
+if(SideA + SideB > SideC && SideB + SideC > SideA && SideA + SideC>SideB )
+ {
+
+    if( SideA == SideB && SideB == SideC )
+    {
+    cout << "It is a equilateral triangle" <<endl;
+    }
+    else if( SideA == SideB || SideB == SideC || SideA == SideC )
+    {
+    cout << "It is a issoceless triangle" <<endl;
+    }
+     else  if (pow(SideA, 2) == pow(SideB, 2) + pow(SideC, 2) ||
+        pow(SideB, 2) == pow(SideA, 2) + pow(SideC, 2) ||
+        pow(SideC, 2) == pow(SideA, 2) + pow(SideB, 2))
+    {
+        cout<<"the given triangle is right angled triangle"<<endl;
+    }
+    else if(SideA!=SideB!=SideC)
+    {
+       cout << "It is a scalene triangle" <<endl;
+    }
+}
+     else 
+    {
+    cout << "It is not a triangle" <<endl;
+    } 
+ 
+    return 0;
+}
+
+OUTPUT
+
+Enter SIDE A: 56
+Enter SIDE B: 8
+Enter SIDE C: 10
+It is not a triangle
+
+
+4 FACTORS (IF CONDITION)
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int n,i;
+    cout<<"enter the number:";
+    cin>>n;
+    for(i=1;i<=n;i++)
+    {
+       if(n%i==0)
+    {
+   cout<<"the factors are" <<i <<endl;
+    }
+    }
+    return 0;
+}
+
+
+OUTPUT:
+enter the number:20
+the factors are1
+the factors are2
+the factors are4
+the factors are5
+the factors are10
+the factors are20
+
+(WHILE CONDITION)
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int n,i;
+    cout<<"enter the number:";
+    cin>>n;
+    i=1;
+    while(i<=n)
+    {
+       if(n%i==0)
+    {
+   cout<<"the factors are" <<i <<endl;
+    }
+    i++;
+    }
+    return 0;
+
+OUTPUT
+
+
+enter the number:20
+the factors are1
+the factors are2
+the factors are4
+the factors are5
+the factors are10
+the factors are20
+
+(DO WHILE CONDITION)
+#include <iostream>
+using namespace std;
+int main()
+{
+    int n,i;
+    cout<<"enter the number:";
+    cin>>n;
+    i=1;
+    do
+    {
+       if(n%i==0)
+    {
+   cout<<"the factors are" <<i <<endl;
+    }
+    i++;
+    }
+    while(i<=n/2);
+    
+    return 0;
+}
+
+OUTPUT
+
+enter the number:20
+the factors are1
+the factors are2
+the factors are4
+the factors are5
+the factors are10
+
+
+5 NUMBERS 
+
+#include <iostream>
+using namespace std;
+int main() 
+{
+    int n,pos,div;
+     cout << "Enter numbers:" << endl;
+
+    while (true) 
+    {
+        cin >>n;
+
+        if (n == -999) 
+        {
+            break;
+        }
+        if (n > 0)
+        {
+            pos += n;
+        }
+        if (n%5==0 && n%10== 0) 
+        {
+            div += n;
+        }
+    }
+    cout << "Results" << endl;
+    cout << "Sum of all positive numbers: " << pos << endl;
+    cout << "Sum of numbers divisible by 5 and 10: " << div << endl;
+return 0;
+}
+
+
+OUTPUT 
+
+Enter numbers:
+7
+8
+150
+350
+650
+-450
+56
+-999
+Results
+Sum of all positive numbers: 1221
+Sum of numbers divisible by 5 and 10: 701
+
+

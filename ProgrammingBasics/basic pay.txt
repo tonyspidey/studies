@@ -1,0 +1,450 @@
+ 1 BASIC PAY USING CLASS AND OBJECT
+
+#include <iostream>
+using namespace std;
+class emp
+{
+    private:
+    int empcode;
+    char empname[50];
+    char department[30];
+    float basicpay, da, hra, pf, tax, grosspay, deduction, netpay;
+    
+    public:
+    void getdata()
+    {
+cout << "Enter Employee Code: ";
+cin >> empcode;
+cout << "Enter Employee Name:";
+cin >> empname;
+cout << "Enter Department:";
+cin >> department;
+cout << "Enter Basic Pay:";
+cin >> basicpay;
+}
+
+void calculate()
+{
+if(basicpay>20000)
+{
+    da=(basicpay*(58.5/100.0));
+    hra=(basicpay*(15/100.0));
+    pf=(basicpay*(20/100.0));
+    tax=(basicpay*(17/100.0));
+    
+}
+else if(basicpay>15000)	
+{
+    da=(basicpay*(46/100.0));
+    hra=(basicpay*(12/100.0));
+    pf=(basicpay*(15/100.0));
+    tax=(basicpay*(12/100.0));
+    
+}
+else
+{
+    da=(basicpay*(42.5/100.0));
+    hra=1500;
+    pf=(basicpay*(10/100.0));
+    tax=0;
+    
+}
+grosspay=basicpay+da+hra;
+deduction=pf+tax;
+netpay=grosspay-deduction;
+
+
+}
+
+void displaydata()
+{
+
+    cout << "Employee Code     : "<<empcode << endl;
+    cout << "Employee Name     : " << empname << endl;
+    cout << "Department        : " << department << endl;
+    cout << "Basic Pay         : Rs. " << basicpay << endl;
+    cout << "DA : Rs. " << da << endl;
+    cout << "HRA: Rs. " << hra << endl;
+    cout << "PF : Rs. " << pf << endl;
+    cout << "Tax: Rs. " << tax << endl;
+    cout << "Gross Pay         : Rs. " << grosspay << endl;
+    cout << "Total Deductions  : Rs. " << deduction << endl;
+    cout << "Net Pay           : Rs. " << netpay << endl;
+}
+};
+int main()
+{
+    emp data;
+    
+    data.getdata();
+    data.calculate();
+    data.displaydata();
+    return 0;
+}
+
+OUTPUT
+
+Enter Employee Code: 56
+Enter Employee Name:vijay
+Enter Department:viscom
+Enter Basic Pay:30000
+Employee Code     : 56
+Employee Name     : vijay
+Department        : viscom
+Basic Pay         : Rs. 30000
+DA : Rs. 17550
+HRA: Rs. 4500
+PF : Rs. 6000
+Tax: Rs. 5100
+Gross Pay         : Rs. 52050
+Total Deductions  : Rs. 11100
+Net Pay           : Rs. 40950
+
+2 
+
+#include <iostream> 
+using namespace std; 
+class Employee
+{ 
+private: 
+
+    string name; 
+
+    string code; 
+    
+    string dept_name;
+
+    int Bs; 
+
+    float  Da, Hra, Pf, Tax, Gp, Np,De; 
+
+ 
+
+public: 
+
+    // Default Constructor 
+
+    Employee() { 
+
+       name = "No Name"; 
+       
+       dept_name = "no dept_name";
+
+        code = "000"; 
+
+        Bs = 0; 
+
+        cout << "[Default Constructor Called]" << endl; 
+
+      } 
+// Parameterized Constructor 
+
+    Employee(string n, string c, string d , int B) { 
+
+        name = n; 
+
+        code = c; 
+
+        dept_name  = d; 
+
+         Bs = B; 
+
+        calculate(); 
+
+        cout << "[Parameterized Constructor Called]" << endl; 
+
+    } 
+    // Copy Constructor 
+
+    Employee(const Employee &s) { 
+
+        name = s.name; 
+
+        code = s.code; 
+
+        dept_name = s.dept_name; 
+
+        Bs = s.Bs; 
+        Da = s.Da; 
+        Hra = s.Hra;
+        Pf = s.Pf;
+        Tax = s.Tax;
+        Gp = s.Gp;
+        Np = s.Np;
+        De = s.De;
+
+        cout << "[Copy Constructor Called]" << endl; 
+
+    } 
+     
+
+    // Destructor 
+
+    ~Employee() { 
+
+        cout << "[Destructor Called for: " << name << "]" << endl; 
+
+    } 
+    // Function to get employee data 
+
+    void getInput() { 
+
+        cout << "Enter employee Name: "; 
+
+        getline(cin, name); 
+
+        cout << "Enter employee Code: "; 
+
+        getline(cin, code); 
+
+        cout << "Enter department name: "; 
+
+        getline(cin, dept_name); 
+
+        cout << "Enter basic salary: "; 
+
+        cin >> Bs;
+     calculate();
+    } 
+
+
+    void calculate() { 
+
+       if(Bs>20000){ 
+
+    Da = 58.5 / 100.0 * Bs; 
+
+    Hra = 15 / 100.0 * Bs; 
+
+    Pf = 20 / 100.0 * Bs; 
+
+    Tax = 17 / 100.0 * Bs; 
+
+} 
+
+ else if(15000<Bs && Bs<=20000){ 
+
+    Da = 46 / 100.0 * Bs; 
+
+    Hra = 12 / 100.0 * Bs; 
+
+    Pf = 15 / 100.0 * Bs; 
+
+    Tax = 12 / 100.0 * Bs; 
+
+ } 
+
+  else{ 
+
+    Da = 42.5 / 100.0 * Bs; 
+
+    Hra = 1500; 
+
+    Pf = 10 / 100.0 * Bs; 
+
+    Tax = 0; 
+
+} 
+
+    Gp = Bs + Da + Hra; 
+
+    De = Pf + Tax; 
+
+    Np = Gp - De; 
+    }
+    
+
+    void display() { 
+
+        cout << "\n--- Employee Details ---" << endl; 
+
+            cout << "DEARNESS ALLOWANCE: Rs." << Da << endl; 
+
+    cout << "HOUSE RENT ALLOWANCE: Rs." << Hra << endl; 
+
+    cout << "PROVIDENT FUND: Rs." << Pf << endl; 
+
+    cout << "TAX: Rs." << Tax << endl; 
+
+    cout << "GROSS PAY: Rs." << Gp << endl; 
+
+    cout << "NET PAY: Rs." << Np << endl; 
+
+    cout << "DEDUCTION: Rs." << De << endl; 
+
+    } 
+
+}; 
+
+ 
+
+int main() 
+{
+
+ // Object 1: Default constructor 
+
+    Employee s1; 
+
+    s1.getInput(); 
+
+    s1.display(); 
+
+ 
+
+    // Object 2: Parameterized constructor 
+
+    Employee s2("aditya", "cgvak007", "trainee", 27000); 
+
+    s2.display(); 
+
+ 
+
+    // Object 3: Copy constructor (copy of s2) 
+
+    Employee s3 = s2; 
+
+    s3.display();
+
+ 
+
+    return 0; 
+    
+
+} 
+
+OUTPUT
+
+[Default Constructor Called]
+Enter employee Name: harsha
+Enter employee Code: cgvak056
+Enter department name: trainee
+Enter basic salary: 50000
+
+--- Employee Details ---
+DEARNESS ALLOWANCE: Rs.29250
+HOUSE RENT ALLOWANCE: Rs.7500
+PROVIDENT FUND: Rs.10000
+TAX: Rs.8500
+GROSS PAY: Rs.86750
+NET PAY: Rs.68250
+DEDUCTION: Rs.18500
+[Parameterized Constructor Called]
+
+--- Employee Details ---
+DEARNESS ALLOWANCE: Rs.15795
+HOUSE RENT ALLOWANCE: Rs.4050
+PROVIDENT FUND: Rs.5400
+TAX: Rs.4590
+GROSS PAY: Rs.46845
+NET PAY: Rs.36855
+DEDUCTION: Rs.9990
+[Copy Constructor Called]
+
+--- Employee Details ---
+DEARNESS ALLOWANCE: Rs.15795
+HOUSE RENT ALLOWANCE: Rs.4050
+PROVIDENT FUND: Rs.5400
+TAX: Rs.4590
+GROSS PAY: Rs.46845
+NET PAY: Rs.36855
+DEDUCTION: Rs.9990
+[Destructor Called for: aditya]
+[Destructor Called for: aditya]
+[Destructor Called for: harsha]
+
+3 INHERITANCE 
+
+#include <iostream>
+using namespace std;
+class emp{
+protected:
+    string name;
+    string code;
+    string dept_name;
+    int Bs;
+
+public:
+    void getemployeeInfo() {
+        cout << "Enter employee Name: ";
+       cin>>name;
+
+        cout << "Enter employee Code: ";
+       cin>>code;
+
+        cout << "Enter department name: ";
+       cin>>dept_name;
+
+        cout << "Enter basic salary: ";
+        cin >> Bs;
+    }
+};
+
+// Derived class for salary and related computations
+class SalaryDetails : public emp{
+private:
+    float Da, Hra, Pf, Tax, Gp, Np, De;
+
+public:
+    void calculateSalary() {
+        if (Bs > 20000) {
+            Da = 58.5f / 100 * Bs;
+            Hra = 15 / 100.0f * Bs;
+            Pf = 20 / 100.0f * Bs;
+            Tax = 17 / 100.0f * Bs;
+        }
+        else if (Bs > 15000 && Bs <= 20000) {
+            Da = 46 / 100.0f * Bs;
+            Hra = 12 / 100.0f * Bs;
+            Pf = 15 / 100.0f * Bs;
+            Tax = 12 / 100.0f * Bs;
+        }
+        else {
+            Da = 42.5f / 100 * Bs;
+            Hra = 1500;
+            Pf = 10 / 100.0f * Bs;
+            Tax = 0;
+        }
+
+        Gp = Bs + Da + Hra;
+        De = Pf + Tax;
+        Np = Gp - De;
+    }
+
+    void displayDetails() {
+        cout << "\n--- Employee Details ---\n";
+        cout << "DEARNESS ALLOWANCE: Rs. " << Da << endl;
+        cout << "HOUSE RENT ALLOWANCE: Rs. " << Hra << endl;
+        cout << "PROVIDENT FUND: Rs. " << Pf << endl;
+        cout << "TAX: Rs. " << Tax << endl;
+        cout << "GROSS PAY: Rs. " << Gp << endl;
+        cout << "NET PAY: Rs. " << Np << endl;
+        cout << "DEDUCTION: Rs. " << De << endl;
+    }
+};
+
+int main() {
+    SalaryDetails s;
+    cout << "Enter details of employee:\n";
+    s.getemployeeInfo();
+    s.calculateSalary();
+    s.displayDetails();
+
+    return 0;
+}
+
+OUTPUT
+
+Enter details of employee:
+Enter employee Name: harsha
+Enter employee Code: cgvak056
+Enter department name: trainee
+Enter basic salary: 50000
+
+--- Employee Details ---
+DEARNESS ALLOWANCE: Rs. 29250
+HOUSE RENT ALLOWANCE: Rs. 7500
+PROVIDENT FUND: Rs. 10000
+TAX: Rs. 8500
+GROSS PAY: Rs. 86750
+NET PAY: Rs. 68250
+DEDUCTION: Rs. 18500

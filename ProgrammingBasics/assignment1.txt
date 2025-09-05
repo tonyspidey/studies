@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+int main()
+{
+    int employeecode;
+    char employeename[50];
+    char department[30];
+    int basicpay;
+    float da, hra, pf, tax, grosspay, deduction, netpay;
+cout << "Enter Employee Code: ";
+cin >> employeecode;
+cout << "Enter Employee Name:";
+cin >> employeename;
+cout << "Enter Department:";
+cin >> department;
+cout << "Enter Basic Pay:";
+cin >> basicpay;
+if(basicpay>20000)
+{
+    da=basicpay*(58.5/100.0);
+    hra=basicpay*(15/100.0);
+    pf=basicpay*(20/100.0);
+    tax=basicpay*(17/100.0);
+    
+}
+else if(basicpay>15000)	
+{
+    da=basicpay*(46/100.0);
+    hra=basicpay*(12/100.0);
+    pf=basicpay*(15/100.0);
+    tax=basicpay*(12/100.0);
+    
+}
+else
+{
+    da=basicpay*(42.5/100.0);
+    hra=1500;
+    pf=basicpay*(10/100.0);
+    tax=0;
+    
+}
+grosspay=basicpay+da+hra;
+deduction=pf+tax;
+netpay=grosspay-deduction;
+
+    cout << "Employee Code: "<< employeecode <<endl;
+    cout << "Employee Name: " << employeename << endl;
+    cout << "Department: " << department << endl;
+    cout << "Basic Pay: " << basicpay << endl;
+    cout << "DA :" << da << endl;
+    cout << "HRA:" << hra << endl;
+    cout << "PF :" << pf << endl;
+    cout << "Tax:" << tax << endl;
+    cout << "Gross Pay:" << grosspay << endl;
+    cout << "Total Deductions:" << deduction << endl;
+    cout << "Net Pay:" << netpay << endl;
+
+   return 0;
+}
